@@ -48,4 +48,11 @@ dependencies {
 
     implementation(libs.room.runtime)
     annotationProcessor( libs.room.compiler)
+
+    val roomVersion = "2.6.1"
+
+    dependencies {
+        implementation("androidx.room:room-runtime:$roomVersion")
+        annotationProcessor("androidx.room:room-compiler:$roomVersion")
+    }
 }
