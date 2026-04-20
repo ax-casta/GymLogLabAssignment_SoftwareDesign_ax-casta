@@ -28,13 +28,11 @@ public class GymLog {
     //TO-STRING
     @Override
     public String toString() {
-        return "GymLog{" +
-                "id=" + id +
-                ", exercise='" + exercise + '\'' +
-                ", weight=" + weight +
-                ", reps=" + reps +
-                ", date=" + date +
-                '}';
+        return  exercise + '\n' +
+                "weight: " + weight + '\n' +
+                "reps: " + reps + '\n' +
+                "date: " + date.toString() + '\n' +
+                "=-=-=-=-=-=-=-=-=\n";
     }
 
     //EQUALS
