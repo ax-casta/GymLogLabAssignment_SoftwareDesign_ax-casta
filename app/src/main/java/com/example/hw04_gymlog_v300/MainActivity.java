@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateDisplay(){
         String currentInfo = binding.logDisplayTextView.getText().toString();
         Log.d(TAG,"current info: "+currentInfo);
-        String newDisplay = String.format(Locale.US,"Exercise:%s%nWeight:%.2f%nReps:%d%n=-=-=-=",mExercise,mWeight,mReps);
+        String newDisplay = String.format(Locale.US,"%nExercise:%s%nWeight:%.2f%nReps:%d%n=-=-=-=",mExercise,mWeight,mReps);
         binding.logDisplayTextView.setText(currentInfo + newDisplay);
     }
     private void getInformationFromDisplay() {
