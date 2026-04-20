@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         String currentInfo = binding.logDisplayTextView.getText().toString();
         Log.d(TAG,"current info: "+currentInfo);
         String newDisplay = String.format(Locale.US,"Exercise:%s%nWeight:%.2f%nReps:%d%n=-=-=-=",mExercise,mWeight,mReps);
-        binding.logDisplayTextView.setText(newDisplay);
+        binding.logDisplayTextView.setText(currentInfo + newDisplay);
     }
     private void getInformationFromDisplay() {
         mExercise = binding.exerciseInputEditText.getText().toString();
