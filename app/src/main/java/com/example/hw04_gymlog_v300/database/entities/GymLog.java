@@ -25,6 +25,18 @@ public class GymLog {
         date = LocalDateTime.now();
     }
 
+    //TO-STRING
+    @Override
+    public String toString() {
+        return "GymLog{" +
+                "id=" + id +
+                ", exercise='" + exercise + '\'' +
+                ", weight=" + weight +
+                ", reps=" + reps +
+                ", date=" + date +
+                '}';
+    }
+
     //EQUALS
     @Override
     public boolean equals(Object o) {
