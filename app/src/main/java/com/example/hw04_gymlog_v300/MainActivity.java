@@ -6,7 +6,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -16,13 +15,13 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.hw04_gymlog_v300.database.GymLogRepository;
 import com.example.hw04_gymlog_v300.database.entities.GymLog;
 import com.example.hw04_gymlog_v300.database.entities.User;
 import com.example.hw04_gymlog_v300.databinding.ActivityMainBinding;
-
-import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -43,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
     private int loggedInUserId = LOGGED_OUT;
     private User user;
 
+    private GymLogAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,25 +60,23 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        binding.logDisplayTextView.setMovementMethod(new ScrollingMovementMethod());
-
         getUserFromDatabase();
-        updateDisplay();
 
-        binding.logButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                getInformationFromDisplay();
-                insertGymLogRecord();
-                updateDisplay();
-            }
-        });
+        RecyclerView recyclerView = binding.logDisplayRecyclerView;
+        adapter = new GymLogAdapter(new GymLogAdapter.GymLogDiff());
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        binding.exerciseInputEditText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                updateDisplay();
-            }
+        repository.getAllLogsByUserId(loggedInUserId)
+                .observe(this, gymLogs -> {
+                    if (gymLogs == null) return;
+                    adapter.submitList(gymLogs);
+                });
+
+
+        binding.logButton.setOnClickListener(v -> {
+            getInformationFromDisplay();
+            insertGymLogRecord();
         });
     }
 
@@ -190,20 +189,6 @@ public class MainActivity extends AppCompatActivity {
         }
         GymLog log = new GymLog(mExercise, mWeight, mReps, loggedInUserId);
         repository.insertGymLog(log);
-    }
-
-    private void updateDisplay() {
-        ArrayList<GymLog> allLogs = repository.getAllLogsByUserId(loggedInUserId);
-        if (allLogs == null || allLogs.isEmpty()) {
-            binding.logDisplayTextView.setText(R.string.nothing_to_show_time_to_hit_the_gym);
-            return;
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (GymLog log : allLogs) {
-            sb.append(log);
-        }
-        binding.logDisplayTextView.setText(sb.toString());
     }
 
     private void getInformationFromDisplay() {

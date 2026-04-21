@@ -11,6 +11,7 @@ import com.example.hw04_gymlog_v300.database.entities.User;
 import com.example.hw04_gymlog_v300.database.typeConverters.UserDAO;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -65,22 +66,8 @@ public class GymLogRepository {
         return null;
     }
 
-    public ArrayList<GymLog> getAllLogsByUserId(int userId) {
-        Future<ArrayList<GymLog>> future = GymLogDatabase.databaseWriteExecutor.submit(
-                new Callable<ArrayList<GymLog>>() {
-                    @Override
-                    public ArrayList<GymLog> call() {
-                        return (ArrayList<GymLog>) gymLogDAO.getAllLogsByUserId(userId);
-                    }
-                }
-        );
-        try {
-            return future.get();
-        } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
-            Log.i(MainActivity.TAG, "Problem when getting GymLogs by userId in the repository");
-        }
-        return null;
+    public LiveData<List<GymLog>> getAllLogsByUserId(int userId) {
+        return gymLogDAO.getAllLogsByUserId(userId);
     }
 
     public void insertGymLog(GymLog gymLog) {

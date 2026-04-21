@@ -46,7 +46,7 @@ public class LoginActivity extends AppCompatActivity {
         userObserver.observe(this, user -> {
             if(user != null){
                 String password = binding.passwordLoginEditText.getText().toString();
-                if(password.equals(user.getPassword())){
+                if (isValidLogin(user, password)) {
                     startActivity(MainActivity.mainActivityIntentFactory(getApplicationContext(),user.getId()));
                 }else{
                     toastMaker("Invalid password");
@@ -63,6 +63,9 @@ public class LoginActivity extends AppCompatActivity {
         Toast.makeText(this,message,Toast.LENGTH_SHORT).show();
     }
 
+    public static boolean isValidLogin(User user, String password) {
+        return user != null && password != null && password.equals(user.getPassword());
+    }
     static Intent loginIntentFactory(Context context){
         return new Intent(context, LoginActivity.class);
     }
