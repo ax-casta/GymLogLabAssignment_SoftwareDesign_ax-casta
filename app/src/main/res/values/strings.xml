@@ -1,12 +1,16 @@
 <resources>
     <string name="app_name">HW04_Gymlog_V3.0.0</string>
-        <string name="hello_world">Hello World!</string>
-        <string name="exercise">Exercise</string>
-        <string name="enter_exercise">Enter an exercise</string>
-        <string name="weight">Weight</string>
-        <string name="enter_weight">Enter a weight</string>
-        <string name="reps">Reps</string>
-        <string name="enter_reps">Enter reps</string>
-        <string name="log">Log!</string>
-        <string name="nothing_to_show_time_to_hit_the_gym">Nothing to show. Time to hit the gym!</string>
+    <string name="hello_world">Hello World!</string>
+    <string name="exercise">Exercise</string>
+    <string name="enter_exercise">Enter an exercise</string>
+    <string name="weight">Weight</string>
+    <string name="enter_weight">Enter a weight</string>
+    <string name="reps">Reps</string>
+    <string name="enter_reps">Enter reps</string>
+    <string name="log">Log!</string>
+    <string name="nothing_to_show_time_to_hit_the_gym">Nothing to show. Time to hit the gym!</string>
+    <string name="login_welcome">Welcome to the GymLog. Please Sign in.</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
 </resources>
